@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+:root {
+  --primary-color: #00d1b2;
+  --dark-bg: #646464;
+  --text-light: #f5f5f5;
+  --transition: all 0.3s ease;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Ajuste do Container do Header */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;       /* Ocupa 100% da largura */
+    height: 70px;      /* Altura definida em 70px */
+    padding: 0 5%;     /* Respiro nas laterais para a logo não colar no canto */
+    background-color: #333333;
+    box-shadow: 0 2px 10px rgba(104, 83, 83, 0.1);
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho final */
+}
+
+/* Ajuste da Logo para caber nos 70px */
+.logo {
+    display: flex;
+    align-items: center;
+    height: 100%;      /* Faz o container da logo ter a altura do header */
+}
+
+.img-logo {
+    height: 50px;      /* Logo um pouco menor que o header para ter respiro */
+    width: auto;       /* Mantém a proporção da imagem */
+    object-fit: contain;
+}
+
+
+/* Configuração do Main */
+.main-content {
+    min-height: calc(100vh - 300px); /* Garante que o footer fique embaixo */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 2rem;
+}
+
+/* Estilo do Card Principal */
+.hero-card {
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Sombra suave */
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.card-header {
+    background-color: #fcfcfc;
+    padding: 2rem;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: center;
+}
+
+.card-header h1 {
+    color: #1a1a1a;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.info-box {
+    background-color: #f0fdfa; /* Fundo levemente esverdeado */
+    border-left: 4px solid var(--primary-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 4px;
+}
+
+.info-box h3 {
+    color: #0f766e;
+    margin-bottom: 0.5rem;
+}
+
+/* Botões Internos */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn-outline {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-outline:hover { background: #f0fdfa; }
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .action-buttons { flex-direction: column; }
+    .main-content { padding: 2rem 1rem; }
+}
+
+
+/* Footer Simplificado */
+.footer-simple {
+    background-color: #ffffff; /* Fundo branco para ser discreto */
+    border-top: 1px solid #eeeeee;
+    padding: 2rem 0;
+    margin-top: auto; /* Empurra para o fim da página se usar flex no body */
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.footer-info .brand {
+    display: block;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.2rem;
+}
+
+.footer-info p {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: #666;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Ajuste Responsivo */
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}

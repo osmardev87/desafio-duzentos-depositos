@@ -1,0 +1,150 @@
+<%- include('partials/header') %>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .deposit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 8px;
+        }
+
+        .deposit-cell {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        /* Estilo clean para o depósito marcado */
+        .deposit-cell.completed {
+            background-color: #1e293b !important;
+            /* Slate escuro para um look moderno */
+            color: white !important;
+            border-color: #0f172a !important;
+            transform: scale(0.95);
+        }
+
+        .progress-bar-fill {
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8">
+
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 mb-8 text-center">
+            <span class="bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Meu
+                Progresso</span>
+
+            <h2 class="text-4xl font-black text-slate-800 mt-4 mb-2" id="total-saved">R$ 0,00</h2>
+            <p class="text-slate-500 text-sm mb-6">Você já completou <span id="count-text"
+                    class="font-bold text-slate-700">0</span> de 250 depósitos</p>
+
+            <div class="relative w-full bg-slate-100 h-4 rounded-full overflow-hidden mb-2">
+                <div id="progress-bar" class="progress-bar-fill bg-blue-600 h-full w-0"></div>
+            </div>
+
+            <div class="flex justify-between text-[11px] font-bold text-slate-400 uppercase">
+                <span id="percent-label">0%</span>
+                <span>Meta: R$ 31.375,00</span>
+            </div>
+        </section>
+
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-bold text-slate-700">Selecione os depósitos feitos:</h3>
+                <button onclick="resetChallenge()"
+                    class="text-[10px] font-bold text-red-400 hover:text-red-600 transition-colors uppercase tracking-widest">
+                    Zerar Progresso
+                </button>
+            </div>
+
+            <div id="deposit-container" class="deposit-grid">
+            </div>
+
+            <div class="action-buttons" style="margin-top: 30px;">
+                <a href="/" class="btn-primary">Home</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const TOTAL_DEPOSITS = 250;
+        const STORAGE_KEY = 'desafio_simples_v1';
+        const TARGET_VALUE = 31375.00;
+        let completed = new Set();
+
+        function generateGrid() {
+            const container = document.getElementById('deposit-container');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= TOTAL_DEPOSITS; i++) {
+                const cell = document.createElement('div');
+                cell.className = `deposit-cell h-14 flex items-center justify-center border border-slate-100 rounded-xl bg-slate-50 text-sm font-bold text-slate-600 hover:bg-slate-100`;
+                cell.innerText = i;
+
+                if (completed.has(i)) {
+                    cell.classList.add('completed');
+                }
+
+                cell.onclick = () => toggleDeposit(i, cell);
+                container.appendChild(cell);
+            }
+            updateStats();
+        }
+
+        function toggleDeposit(index, element) {
+            if (completed.has(index)) {
+                completed.delete(index);
+                element.classList.remove('completed');
+            } else {
+                completed.add(index);
+                element.classList.add('completed');
+            }
+            saveProgress();
+            updateStats();
+        }
+
+        function updateStats() {
+            let savedValue = 0;
+            completed.forEach(val => savedValue += val);
+            const count = completed.size;
+            const percent = ((savedValue / TARGET_VALUE) * 100).toFixed(1);
+
+            document.getElementById('total-saved').innerText = savedValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            document.getElementById('count-text').innerText = count;
+            document.getElementById('percent-label').innerText = `${percent}%`;
+
+            // A barra enche baseada na quantidade de itens (0 a 100%)
+            const barWidth = (count / TOTAL_DEPOSITS) * 100;
+            document.getElementById('progress-bar').style.width = `${barWidth}%`;
+        }
+
+        function saveProgress() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completed)));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) completed = new Set(JSON.parse(saved));
+            generateGrid();
+        }
+
+        function resetChallenge() {
+            if (confirm('Deseja zerar o desafio?')) {
+                completed.clear();
+                localStorage.removeItem(STORAGE_KEY);
+                generateGrid();
+            }
+        }
+
+        window.onload = loadProgress;
+    </script>
+
+    <%- include('partials/footer') %>

@@ -1,0 +1,153 @@
+<%- include('partials/header') %>
+    <style>
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .benefit-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #ccc;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .benefit-card h4 {
+            margin-top: 0;
+        }
+
+        .benefit-card ul {
+            padding-left: 20px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .benefit-card li {
+            margin-bottom: 8px;
+        }
+
+        .benefit-card:nth-child(1) {
+            border-left-color: #820ad1;
+        }
+
+        .benefit-card:nth-child(2) {
+            border-left-color: #ff7a00;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: #eee;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.85rem;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+
+
+    <main class="main-content">
+        <section class="hero-card">
+            <div class="card-header">
+                <h1>Desafio 250 Depósitos</h1>
+                <p class="subtitle">Bem-vindo ao seu painel de controle financeiro.</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info-box">
+                    <h3>Desafio 250 Depósitos: Transforme Pequenas Ações em Grandes Resultados! 💰📈</h3>
+                    <p>🚀 Topa transformar sua disciplina em dinheiro? No Desafio 250 Depósitos, cada aporte é um passo
+                        rumo à liberdade financeira. Comece pequeno, evolua todo dia e veja seu patrimônio crescer com
+                        constância, foco e estratégia. O futuro começa agora! 💰📈</p>
+                </div>
+
+                <section class="comparison-section" style="margin-top: 40px;">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #333;">Onde guardar seu Desafio? 🤔</h3>
+
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <h4 style="color: #820ad1;">💜 Nubank (Caixinhas)</h4>
+                            <ul>
+                                <li><strong>Rendimento:</strong> 100% do CDI desde o primeiro dia (RDB).</li>
+                                <li><strong>Organização:</strong> Separa o dinheiro do desafio do saldo da conta
+                                    corrente.</li>
+                                <li><strong>Resgate:</strong> Opção de "Resgate Imediato" para emergências.</li>
+                            </ul>
+                        </div>
+
+                        <div class="benefit-card">
+                            <h4 style="color: #ff7a00;">🧡 Inter (Meu Porquinho)</h4>
+                            <ul>
+                                <li><strong>Investimento:</strong> Aplica automaticamente em CDB com liquidez diária.
+                                </li>
+                                <li><strong>Comunidade:</strong> Se você estiver em uma "Comunidade de Investimentos", o
+                                    rendimento pode subir.</li>
+                                <li><strong>Visual:</strong> Interface lúdica que ajuda no foco da meta.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="table-container" style="overflow-x: auto; margin-top: 30px;">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Caixinha Nubank</th>
+                                    <th>Porquinho Inter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rendimento Base</td>
+                                    <td>100% CDI</td>
+                                    <td>100% CDI</td>
+                                </tr>
+                                <tr>
+                                    <td>Liquidez</td>
+                                    <td>Imediata / Diária</td>
+                                    <td>Diária</td>
+                                </tr>
+                                <tr>
+                                    <td>Proteção FGC</td>
+                                    <td>Sim</td>
+                                    <td>Sim</td>
+                                </tr>
+                                <tr>
+                                    <td>Aplicação Mínima</td>
+                                    <td>R$ 1,00</td>
+                                    <td>R$ 1,00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+
+                <div class="action-buttons" style="margin-top: 30px;">
+                    <a href="/deposito" class="btn-primary">Começar Desafio</a>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <%- include('partials/footer') %>
