@@ -3,19 +3,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const app = express();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// ✅ Caminhos corretos (respeita a estrutura de pastas)
+const viewsPath = path.join(__dirname, '../views');
+const publicPath = path.join(__dirname, '../public');
+
+
 // CONFIGURAÇÃO SEGURA:
 // Se o seu index.ts está em /src, o '../views' sobe para a raiz e entra em /views
-const viewsPath = path.join(__dirname, '../views');
 
 app.set('view engine', 'ejs');
 app.set('views', viewsPath);
 
 // Configuração do caminho da pasta public
-const publicPath = path.join(__dirname, '../public');
+
 
 // Middleware para arquivos estáticos
 app.use(express.static(publicPath));
