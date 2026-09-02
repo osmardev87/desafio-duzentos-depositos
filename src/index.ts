@@ -31,4 +31,8 @@ app.get('/deposito', (req, res) => {
   res.render('depositos'); // Não coloque .ejs aqui, apenas 'index'
 });
 
-app.listen(3000, () => console.log('Servidor ON'));
+
+
+// ✅ CERTO (funciona no Railway e local)
+const PORTA = process.env.PORT || 3000;
+app.listen(PORTA, () => console.log(`Servidor ON na porta ${PORTA}`));
