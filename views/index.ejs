@@ -1,153 +1,60 @@
-<%- include('partials/header') %>
-    <style>
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 150 Semanas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
-        .benefit-card {
-            background: #fff;
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 5px solid #ccc;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        }
+    <%- include('partials/header') %>
 
-        .benefit-card h4 {
-            margin-top: 0;
-        }
-
-        .benefit-card ul {
-            padding-left: 20px;
-            font-size: 0.9rem;
-            color: #555;
-        }
-
-        .benefit-card li {
-            margin-bottom: 8px;
-        }
-
-        .benefit-card:nth-child(1) {
-            border-left-color: #820ad1;
-        }
-
-        .benefit-card:nth-child(2) {
-            border-left-color: #ff7a00;
-        }
-
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .comparison-table th {
-            background: #eee;
-            padding: 12px;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        .comparison-table td {
-            padding: 12px;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 0.85rem;
-        }
-
-        .comparison-table tr:last-child td {
-            border-bottom: none;
-        }
-    </style>
-
-
-    <main class="main-content">
-        <section class="hero-card">
-            <div class="card-header">
-                <h1>Desafio 250 Depósitos</h1>
-                <p class="subtitle">Bem-vindo ao seu painel de controle financeiro.</p>
+    <main class="max-w-4xl mx-auto px-4 py-12 w-full flex-grow">
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 md:p-12 text-center">
+            
+            <div class="inline-block bg-indigo-50 text-indigo-700 font-semibold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                Planejamento Financeiro
             </div>
+            
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                Desafio das 150 Semanas 💰
+            </h1>
+            
+            <p class="text-slate-600 text-lg max-w-xl mx-auto mb-8">
+                Construa um patrimônio sólido mantendo o hábito da disciplina financeira constante.
+            </p>
 
-            <div class="card-body">
-                <div class="info-box">
-                    <h3>Desafio 250 Depósitos: Transforme Pequenas Ações em Grandes Resultados! 💰📈</h3>
-                    <p>🚀 Topa transformar sua disciplina em dinheiro? No Desafio 250 Depósitos, cada aporte é um passo
-                        rumo à liberdade financeira. Comece pequeno, evolua todo dia e veja seu patrimônio crescer com
-                        constância, foco e estratégia. O futuro começa agora! 💰📈</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-10 text-left">
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Valor por Depósito</span>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">R$ 200,00</p>
+                    <span class="text-xs text-slate-500">depositados semanalmente</span>
                 </div>
-
-                <section class="comparison-section" style="margin-top: 40px;">
-                    <h3 style="text-align: center; margin-bottom: 20px; color: #333;">Onde guardar seu Desafio? 🤔</h3>
-
-                    <div class="benefits-grid">
-                        <div class="benefit-card">
-                            <h4 style="color: #820ad1;">💜 Nubank (Caixinhas)</h4>
-                            <ul>
-                                <li><strong>Rendimento:</strong> 100% do CDI desde o primeiro dia (RDB).</li>
-                                <li><strong>Organização:</strong> Separa o dinheiro do desafio do saldo da conta
-                                    corrente.</li>
-                                <li><strong>Resgate:</strong> Opção de "Resgate Imediato" para emergências.</li>
-                            </ul>
-                        </div>
-
-                        <div class="benefit-card">
-                            <h4 style="color: #ff7a00;">🧡 Inter (Meu Porquinho)</h4>
-                            <ul>
-                                <li><strong>Investimento:</strong> Aplica automaticamente em CDB com liquidez diária.
-                                </li>
-                                <li><strong>Comunidade:</strong> Se você estiver em uma "Comunidade de Investimentos", o
-                                    rendimento pode subir.</li>
-                                <li><strong>Visual:</strong> Interface lúdica que ajuda no foco da meta.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="table-container" style="overflow-x: auto; margin-top: 30px;">
-                        <table class="comparison-table">
-                            <thead>
-                                <tr>
-                                    <th>Característica</th>
-                                    <th>Caixinha Nubank</th>
-                                    <th>Porquinho Inter</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Rendimento Base</td>
-                                    <td>100% CDI</td>
-                                    <td>100% CDI</td>
-                                </tr>
-                                <tr>
-                                    <td>Liquidez</td>
-                                    <td>Imediata / Diária</td>
-                                    <td>Diária</td>
-                                </tr>
-                                <tr>
-                                    <td>Proteção FGC</td>
-                                    <td>Sim</td>
-                                    <td>Sim</td>
-                                </tr>
-                                <tr>
-                                    <td>Aplicação Mínima</td>
-                                    <td>R$ 1,00</td>
-                                    <td>R$ 1,00</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-
-
-                <div class="action-buttons" style="margin-top: 30px;">
-                    <a href="/deposito" class="btn-primary">Começar Desafio</a>
+                
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Duração Total</span>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">150 Semanas</p>
+                    <span class="text-xs text-slate-500">cerca de 3 anos de foco</span>
                 </div>
             </div>
+
+            <div class="bg-indigo-600 text-white p-6 rounded-xl max-w-2xl mx-auto mb-10 shadow-md">
+                <span class="text-indigo-200 text-sm uppercase tracking-wide font-medium">Montante Final Estimado (Sem Juros)</span>
+                <p class="text-3xl md:text-4xl font-extrabold mt-1">R$ 30.000,00</p>
+                <p class="text-xs text-indigo-200 mt-1">*Esse valor pode render ainda mais guardando em contas com rendimento CDI (como Nubank ou Inter).</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/deposito" class="inline-flex justify-center items-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-8 py-3.5 rounded-xl transition-all shadow-sm">
+                    Começar Desafio Agora
+                </a>
+            </div>
+
         </section>
-
-
     </main>
 
     <%- include('partials/footer') %>
+
+</body>
+</html>
